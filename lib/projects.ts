@@ -43,6 +43,48 @@ export function splitStackItem(item: string) {
 
 export const projects : Project[] = [
   {
+    title: 'Clash of Clans Attack Bot',
+    summary: 'A computer-vision bot that farms Clash of Clans loot with no game API: it captures the screen over ADB, reads menus and each base\'s loot with OpenCV template matching, finds buildings with a YOLO detector, and attacks: lightning on the air defenses, troops along the deploy edge, out at the first star. The secondary goal is to learn computer vision and system design by building in small, testable steps.',
+    phases: [
+      {
+        comment: 'Plumbing',
+        description: 'Capture the BlueStacks Air screen over ADB (~176 ms/frame) and build frame-recording and offline replay tools.'
+      }, {
+        comment: 'Navigate',
+        description: 'Identify screens by template-matching their buttons, and drive the full attack loop with a state machine that only taps screens it recognizes.'
+      }, {
+        comment: 'Read Loot',
+        description: 'Read gold, elixir, and dark elixir with per-digit template matching: 96/96 labelled digits correct, and unreadable panels are never guessed.'
+      }, {
+        comment: 'Deploy',
+        description: 'Attack bases whose loot clears a threshold: drop troops along the deployable perimeter, wait out the battle, and return home.'
+      }, {
+        comment: 'Building Detection',
+        description: 'Train a YOLO model to find the 8 loot-building classes, bootstrapping labels from reviewed frames: 0.987 recall on unseen frames.'
+      }, {
+        comment: 'Loot per Hour',
+        description: 'Measure loot per hour and test each rule change in randomized live runs: ending at the first star earned about 45% more per hour. An audit capped the gain from a trained base-scoring model at 3–8%, so it wasn\'t built.'
+      }, {
+        comment: 'Polish',
+        description: 'Handle the daily-star reward screens, space out drop points, and aim lightning at the air defenses the detector finds: 28 of 28 battles starred, best run 57.8M loot per hour.'
+      }
+    ],
+    stack: [
+      'Language: Python',
+      'Emulator: BlueStacks Air (macOS)',
+      'Capture & Input: ADB via adbutils (raw screencap over a persistent connection)',
+      'Vision: OpenCV template matching, NumPy',
+      'Detection: YOLO26n via Ultralytics (8 loot classes + air defense), about 18 ms per base',
+    ],
+    slug: 'coc-bot',
+    status: 'complete',
+    featured: true,
+    repo: 'https://github.com/lucas-guo-2008/clash-of-clans-bot',
+    links: [
+      { label: 'Demo video', href: 'https://github.com/user-attachments/assets/d5f756aa-da3f-40ea-96d4-405bb6b93b02' },
+    ],
+  },
+  {
     title: 'KW Connect',
     summary: 'A Flutter app, built with KW Habilitation, that makes the real Facebook easier and safer for seniors and adults with intellectual or developmental disabilities. It loads facebook.com in a web view and simplifies it, adds read-aloud and speech-to-type, scales text and buttons up to 200%, and alerts a support person when a chat looks unsafe.',
     phases: [
@@ -150,46 +192,6 @@ export const projects : Project[] = [
       'Hosting: Vercel',
       'Content: Static TypeScript files for project summaries and build logs'
     ],
-  },
-  {
-    title: 'Clash of Clans Attack Bot',
-    summary: 'A computer-vision bot that farms Clash of Clans loot with no game API: it captures the screen over ADB, reads menus and each base\'s loot with OpenCV template matching, and decides whether to attack. The secondary goal is to learn computer vision and system design by building in small, testable steps.',
-    phases: [
-      {
-        comment: 'Plumbing',
-        description: 'Capture the BlueStacks Air screen over ADB (~176 ms/frame) and build frame-recording and offline replay tools.'
-      }, {
-        comment: 'Navigate',
-        description: 'Identify screens by template-matching their buttons, and drive the full attack loop with a state machine that only taps screens it recognizes.'
-      }, {
-        comment: 'Read Loot',
-        description: 'Read gold, elixir, and dark elixir with per-digit template matching: 96/96 labelled digits correct, and unreadable panels are never guessed.'
-      }, {
-        comment: 'Deploy',
-        description: 'Attack bases whose loot clears a threshold: drop troops along the deployable perimeter, wait out the battle, and return home.'
-      }, {
-        comment: 'Building Detection',
-        description: 'Train a YOLO model to find the 8 loot-building classes, bootstrapping labels from 100 reviewed frames: 0.987 recall on frames it had never seen.'
-      }, {
-        comment: 'Loot per Hour',
-        description: 'Measure loot per hour and test each rule change in randomized live runs. An audit capped a trained base-scoring model at 3–8%, so it wasn\'t worth it.'
-      }, {
-        comment: 'Polish',
-        description: 'Test the new loot threshold live, handle the event screens that break the first runs, and clean up the code.'
-      }
-    ],
-    stack: [
-      'Language: Python',
-      'Emulator: BlueStacks Air (macOS)',
-      'Capture & Input: ADB via adbutils (raw screencap over a persistent connection)',
-      'Vision: OpenCV template matching, NumPy',
-      'Detection: YOLO26 via Ultralytics, about 18 ms per base'
-    ],
-    slug: 'coc-bot',
-    status: 'building',
-    featured: true,
-    current: 5,
-    repo: 'https://github.com/lucas-guo-2008/clash-of-clans-bot'
   },
   {
     title: 'Spotify Playlist Analysis',
