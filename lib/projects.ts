@@ -11,6 +11,7 @@ export type Project = {
   event?: ProjectEvent;
   links?: ProjectLink[];
   role?: string;
+  video?: string;
 }
 
 export type Phase = {
@@ -80,9 +81,7 @@ export const projects : Project[] = [
     status: 'complete',
     featured: true,
     repo: 'https://github.com/lucas-guo-2008/clash-of-clans-bot',
-    links: [
-      { label: 'Demo video', href: 'https://github.com/user-attachments/assets/d5f756aa-da3f-40ea-96d4-405bb6b93b02' },
-    ],
+    video: '/coc-bot-demo.mp4',
   },
   {
     title: 'KW Connect',

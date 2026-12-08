@@ -54,6 +54,18 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
             links={project.links}
           />}
       >
+        {project.video &&
+          <video
+            src={project.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            aria-label={`${project.title} demo`}
+            className="w-full max-w-reading rounded-lg border border-border bg-surface"
+          />}
         {project.role &&
           <div className="max-w-reading">
             <h2 className="font-mono text-label uppercase tracking-label text-text-muted">My part</h2>
